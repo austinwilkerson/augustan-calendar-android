@@ -1,0 +1,7 @@
+<resources>
+<string name="app_name">Augustan Calendar</string>
+<string name="compact_widget">Augustan date and clock</string>
+<string name="quote_widget">Augustan daily reflection</string>
+<string name="calendar_widget">Augustan month</string>
+<string name="widget_description">Offline Augustan date, decimal time and daily reflection. Tap to open; tap refresh to update.</string>
+</resources>
