@@ -1,6 +1,19 @@
 # Validation
 
-This document is updated with observed build and test outcomes before release.
+Observed November 29, 2026 for version 1.0.0.
+
+- Release APK built successfully (6.8 MiB).
+- Four JUnit suites: 4 passed, 0 failures, 0 skipped.
+- Android lint: 0 errors, 9 warnings (dependency updates, localization/style suggestions and a receiver check; receivers are not exported).
+- APK Signature Scheme v2 verification passed, RSA 3072-bit signing key.
+- APK asset is byte-identical to the canonical 3,653-date JSON.
+- Python source/coverage/uniqueness checks passed.
+- Omarchy Node checks passed in UTC and America/Louisville.
+- Android installation, emulator/physical-device widget behavior and native Quickshell checks remain unverified.
+
+APK SHA-256: `8bb64ead1810cee09039dd1d384d3fe6d841831016f6d11835b8078f97de7455`.
+
+Signing certificate SHA-256: `58ad54e4f2c9304e15e10633700de04c4b88c4ba6bd402fb41d16d9ccededd84`.
 
 ## Automated checks
 
