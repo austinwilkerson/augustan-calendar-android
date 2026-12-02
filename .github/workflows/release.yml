@@ -96,16 +96,16 @@ jobs:
           Signed, R8-minified release APK ready to install on Android 8.0+ (API 26+).
 
           ### Highlights
-          - **Unified Augustan spec:** Corrected Seasonal Month 5 (\`Greenma\`), verified 3,653-day reflection corpus (OCR, footnote, truncation, and header defects cleaned; ~32% slimmer runtime asset), and clean verse citations.
+          - **Material You & Design:** Dynamic Material You wallpaper colors on Android 12+ (with a Settings toggle for the classic sage-forest palette), proper day/night platform themes, and elevated rounded cards with crisp contrast in both light and dark modes.
+          - **Unified Augustan spec:** Canonical naming (\`Greenma\`), verified 3,653-day reflection corpus (~32% slimmer runtime asset), and clean verse citations.
           - **Performance & battery:** Off-main-thread quote loading (\`Dispatchers.IO\` + widget \`goAsync()\`), lifecycle-gated isolated \`864 ms\` decimal clock card, and R8 minification & resource shrinking (${APK_SIZE}).
-          - **UI & widget polish:** Fixed Light-mode status bar icons, Material 3 sage-forest palette + WCAG-AA theme contrast, Thomas short festival labels, \`rememberSaveable\` + \`BackHandler\`, TalkBack semantics, adaptive launcher icon, and Android 12+ widget sizing/pill highlights.
 
           ### Verification
           - **APK:** \`${APK}\` (${APK_SIZE})
           - **APK SHA-256:** \`${APK_SHA256}\`
           - **Signing certificate SHA-256:** \`${CERT_SHA256}\`
 
-          > **Note for existing v1.0.0 installs:** If your phone has an earlier build signed with a different key, uninstall it once before installing \`${TAG}\`. All future releases will use this permanent signing key and update in-place.
+          > Signed with the permanent release key (\`v1.1.0+\` updates seamlessly in-place).
           EOF
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" "$APK" SHA256SUMS.txt --clobber

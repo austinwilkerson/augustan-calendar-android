@@ -1,6 +1,7 @@
 package io.github.austinwilkerson.augustan
 
 import android.graphics.Color as AndroidColor
+import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
@@ -18,6 +19,7 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -26,6 +28,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
@@ -72,33 +75,46 @@ private val AugustanDarkColors = darkColorScheme(
     onSecondary = Color(0xFF14241F),
     secondaryContainer = Color(0xFF22322B),
     onSecondaryContainer = Color(0xFFD5E6DA),
-    background = Color(0xFF101916),
+    background = Color(0xFF0E1613),
     onBackground = Color(0xFFE6EFEA),
-    surface = Color(0xFF18231F),
+    surface = Color(0xFF0E1613),
     onSurface = Color(0xFFE6EFEA),
-    surfaceVariant = Color(0xFF21302A),
+    surfaceVariant = Color(0xFF22312B),
     onSurfaceVariant = Color(0xFFB5C9BE),
+    surfaceContainerLowest = Color(0xFF0A100E),
+    surfaceContainerLow = Color(0xFF16211D),
+    surfaceContainer = Color(0xFF1B2722),
+    surfaceContainerHigh = Color(0xFF23322C),
+    surfaceContainerHighest = Color(0xFF2C3D36),
     outline = Color(0xFF546B60),
+    outlineVariant = Color(0xFF2F4038),
 )
 
 private val AugustanLightColors = lightColorScheme(
     primary = Color(0xFF2F5238),
     onPrimary = Color(0xFFFFFFFF),
-    primaryContainer = Color(0xFFD9E9D9),
-    onPrimaryContainer = Color(0xFF14281A),
+    primaryContainer = Color(0xFFD5E8D6),
+    onPrimaryContainer = Color(0xFF122618),
     secondary = Color(0xFF496354),
     onSecondary = Color(0xFFFFFFFF),
-    secondaryContainer = Color(0xFFDFEBE3),
-    onSecondaryContainer = Color(0xFF1B2E24),
-    background = Color(0xFFF4F6F0),
+    secondaryContainer = Color(0xFFDCEAE0),
+    onSecondaryContainer = Color(0xFF192B21),
+    background = Color(0xFFF1F4EE),
     onBackground = Color(0xFF18221D),
-    surface = Color(0xFFFFFFFF),
+    surface = Color(0xFFF1F4EE),
     onSurface = Color(0xFF18221D),
-    surfaceVariant = Color(0xFFE6ECE4),
-    onSurfaceVariant = Color(0xFF46594E),
-    outline = Color(0xFF778A7F),
+    surfaceVariant = Color(0xFFE2E9DF),
+    onSurfaceVariant = Color(0xFF45574C),
+    surfaceContainerLowest = Color(0xFFFFFFFF),
+    surfaceContainerLow = Color(0xFFFFFFFF),
+    surfaceContainer = Color(0xFFEAEFE7),
+    surfaceContainerHigh = Color(0xFFE2E9DF),
+    surfaceContainerHighest = Color(0xFFD9E1D6),
+    outline = Color(0xFF6F8277),
+    outlineVariant = Color(0xFFCED8CC),
 )
 
+private val CardShape = RoundedCornerShape(20.dp)
 private val GREGORIAN_LONG = DateTimeFormatter.ofPattern("EEEE, MMMM d, uuuu")
 private val STANDARD_CLOCK = DateTimeFormatter.ofPattern("h:mm:ss a z")
 
@@ -107,19 +123,34 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
+            val context = LocalContext.current
+            val supportsDynamicColor = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
             val prefs = remember { getSharedPreferences("settings", MODE_PRIVATE) }
             var naming by remember { mutableStateOf(prefs.getString("names", "disciple") ?: "disciple") }
             var appearance by remember { mutableStateOf(prefs.getString("appearance", "system") ?: "system") }
+            var dynamicColor by remember { mutableStateOf(prefs.getBoolean("dynamic_color", true)) }
             var showThemes by remember { mutableStateOf(prefs.getBoolean("themes", true)) }
             var showHoly by remember { mutableStateOf(prefs.getBoolean("holy", true)) }
             var showQuotes by remember { mutableStateOf(prefs.getBoolean("quotes", true)) }
-            val dark = appearance == "dark" || (appearance == "system" && isSystemInDarkTheme())
+            val systemDark = isSystemInDarkTheme()
+            val dark = when (appearance) {
+                "dark" -> true
+                "light" -> false
+                else -> systemDark
+            }
 
-            DisposableEffect(dark) {
-                val barStyle = if (dark) {
-                    SystemBarStyle.dark(AndroidColor.TRANSPARENT)
-                } else {
-                    SystemBarStyle.light(AndroidColor.TRANSPARENT, AndroidColor.TRANSPARENT)
+            val colorScheme = when {
+                supportsDynamicColor && dynamicColor && dark -> dynamicDarkColorScheme(context)
+                supportsDynamicColor && dynamicColor && !dark -> dynamicLightColorScheme(context)
+                dark -> AugustanDarkColors
+                else -> AugustanLightColors
+            }
+
+            DisposableEffect(appearance, dark) {
+                val barStyle = when (appearance) {
+                    "dark" -> SystemBarStyle.dark(AndroidColor.TRANSPARENT)
+                    "light" -> SystemBarStyle.light(AndroidColor.TRANSPARENT, AndroidColor.TRANSPARENT)
+                    else -> SystemBarStyle.auto(AndroidColor.TRANSPARENT, AndroidColor.TRANSPARENT)
                 }
                 enableEdgeToEdge(statusBarStyle = barStyle, navigationBarStyle = barStyle)
                 onDispose {}
@@ -129,6 +160,7 @@ class MainActivity : ComponentActivity() {
                 prefs.edit()
                     .putString("names", naming)
                     .putString("appearance", appearance)
+                    .putBoolean("dynamic_color", dynamicColor)
                     .putBoolean("themes", showThemes)
                     .putBoolean("holy", showHoly)
                     .putBoolean("quotes", showQuotes)
@@ -136,7 +168,7 @@ class MainActivity : ComponentActivity() {
                 WidgetRefresh.updateAsync(applicationContext)
             }
 
-            MaterialTheme(colorScheme = if (dark) AugustanDarkColors else AugustanLightColors) {
+            MaterialTheme(colorScheme = colorScheme) {
                 var todayCivil by remember { mutableStateOf(LocalDate.now()) }
                 val today = remember(todayCivil) { Augustan.from(todayCivil) }
                 var selectedEpochDay by rememberSaveable { mutableStateOf(todayCivil.toEpochDay()) }
@@ -171,7 +203,10 @@ class MainActivity : ComponentActivity() {
                     followToday = follow
                 }
 
-                Surface(Modifier.fillMaxSize()) {
+                Surface(
+                    modifier = Modifier.fillMaxSize(),
+                    color = MaterialTheme.colorScheme.background,
+                ) {
                     Column(
                         Modifier
                             .safeDrawingPadding()
@@ -255,6 +290,12 @@ class MainActivity : ComponentActivity() {
                                     )
                                 }
                             }
+                            if (supportsDynamicColor) {
+                                Toggle("Dynamic color (Material You)", dynamicColor) {
+                                    dynamicColor = it
+                                    save()
+                                }
+                            }
                             Toggle("Spirit, Soul, Mind and Body markings", showThemes) {
                                 showThemes = it
                                 save()
@@ -314,15 +355,13 @@ class MainActivity : ComponentActivity() {
 
                             if (selected.month < 9) {
                                 repeat(4) { week ->
-                                    Card(
-                                        Modifier.fillMaxWidth(),
-                                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                                    ) {
-                                        Column(Modifier.padding(6.dp)) {
+                                    AugustanCard {
+                                        Column(Modifier.padding(8.dp)) {
                                             Text(
                                                 "WEEK ${selected.month * 4 + week + 1}",
-                                                modifier = Modifier.padding(8.dp),
+                                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp),
                                                 style = MaterialTheme.typography.labelSmall,
+                                                letterSpacing = 1.sp,
                                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                             )
                                             repeat(2) { half ->
@@ -347,15 +386,13 @@ class MainActivity : ComponentActivity() {
                                     }
                                 }
                             } else {
-                                Card(
-                                    Modifier.fillMaxWidth(),
-                                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                                ) {
-                                    Column(Modifier.padding(6.dp)) {
+                                AugustanCard {
+                                    Column(Modifier.padding(8.dp)) {
                                         Text(
                                             "FESTIVAL DAYS",
-                                            modifier = Modifier.padding(8.dp),
+                                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp),
                                             style = MaterialTheme.typography.labelSmall,
+                                            letterSpacing = 1.sp,
                                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                                         )
                                         Row(Modifier.fillMaxWidth()) {
@@ -410,10 +447,7 @@ class MainActivity : ComponentActivity() {
                             }
 
                             if (showQuotes) {
-                                Card(
-                                    Modifier.fillMaxWidth(),
-                                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                                ) {
+                                AugustanCard {
                                     Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                                         Text(
                                             if (selected.theme.isEmpty()) "DAILY REFLECTION" else selected.theme.uppercase(Locale.ROOT),
@@ -453,6 +487,19 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
+private fun AugustanCard(content: @Composable ColumnScope.() -> Unit) {
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        shape = CardShape,
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+        ),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.7f)),
+        content = content,
+    )
+}
+
+@Composable
 private fun DecimalClockCard(today: AugustanDate, onDateChange: (LocalDate) -> Unit) {
     var now by remember { mutableStateOf(ZonedDateTime.now()) }
     val lifecycleOwner = LocalLifecycleOwner.current
@@ -471,11 +518,8 @@ private fun DecimalClockCard(today: AugustanDate, onDateChange: (LocalDate) -> U
 
     val progress = Augustan.progress(now.toLocalDate(), now.toLocalTime())
     val dayPct = (Augustan.dayFraction(now.toLocalTime()) * 100.0).coerceAtMost(99.9)
-    Card(
-        Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-    ) {
-        Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    AugustanCard {
+        Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Text(
                 Augustan.time(now.toLocalTime()),
                 style = MaterialTheme.typography.displayMedium.copy(fontFeatureSettings = "tnum"),
@@ -488,7 +532,12 @@ private fun DecimalClockCard(today: AugustanDate, onDateChange: (LocalDate) -> U
             )
             LinearProgressIndicator(
                 progress = { progress },
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(6.dp)
+                    .clip(CircleShape),
+                color = MaterialTheme.colorScheme.primary,
+                trackColor = MaterialTheme.colorScheme.surfaceContainerHighest,
             )
             Text(
                 "${(progress * 100).toInt()}% of Augustan ${today.year}",
@@ -537,7 +586,7 @@ fun DayCell(
         if (themes && date.theme.isNotEmpty()) append(", ${date.theme}")
         if (holy && date.observances.isNotEmpty()) append(", ${date.observances.joinToString(", ")}")
     }
-    val cellShape = MaterialTheme.shapes.small
+    val cellShape = RoundedCornerShape(12.dp)
     val containerColor = if (isSelected) MaterialTheme.colorScheme.primaryContainer else Color.Transparent
     val contentColor = if (isSelected) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurface
     val borderMod = if (isToday && !isSelected) {
@@ -577,7 +626,7 @@ fun DayCell(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             if (themes && date.theme.isNotEmpty()) {
-                Box(Modifier.size(16.dp, 3.dp).background(themeColor(date.theme, dark)))
+                Box(Modifier.size(16.dp, 3.dp).background(themeColor(date.theme, dark), CircleShape))
             }
             if (holy && date.observances.isNotEmpty()) {
                 Box(
