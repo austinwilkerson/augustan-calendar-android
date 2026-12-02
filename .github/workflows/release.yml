@@ -58,7 +58,7 @@ jobs:
           cp "$APK_SRC" "$APK_OUT"
           APKSIGNER="$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -n 1)"
           "$APKSIGNER" verify --verbose --print-certs "$APK_OUT" | tee apksigner-verify.txt
-          CERT_SHA256="$(grep -m1 'Signer #1 certificate SHA-256 digest:' apksigner-verify.txt | awk '{print $NF}')"
+          CERT_SHA256="$(grep -im1 'SHA-256 digest:' apksigner-verify.txt | awk '{print $NF}')"
           APK_SHA256="$(sha256sum "$APK_OUT" | awk '{print $1}')"
           APK_SIZE="$(du -h "$APK_OUT" | awk '{print $1}')"
           {
