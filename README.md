@@ -32,7 +32,7 @@ Local midnight begins a civil day. Decimal time divides it into 10 hours × 100 
 
 There is a distinct quote for every day in Augustan years **2026–2035**: **3,653 dates**, December 26, 2025 through December 26, 2035 inclusive. There is no modulo cycling, random reselection or repeat fallback. Dates outside this period display no assigned quote.
 
-`shared/quotes.json` is canonical. An identical Android asset is bundled. `shared/Quotes.js` provides the same local-date schedule to the [Omarchy plugin](https://github.com/austinwilkerson/omarchy-augustan-calendar). Ordinary and festival days have quotes too; Spirit, Soul, Mind and Body days use matching vocabulary categories.
+`shared/quotes.json` is canonical with full provenance metadata. Slim runtime bundles (`{text, author, source}`) are emitted to `app/src/main/assets/quotes.json` (also synced to the [browser calendar](https://github.com/austinwilkerson/Augustan-Calendar)) and `shared/Quotes.js` (synced to the [Omarchy plugin](https://github.com/austinwilkerson/omarchy-augustan-calendar)). Ordinary and festival days have quotes too; Spirit, Soul, Mind and Body days use matching vocabulary categories.
 
 See [source editions and editorial limitations](shared/SOURCES.md). These are public-domain source excerpts with automated editorial screening; contextual selection can be improved through review. Existing date assignments are preserved when the collection is extended. The source text snapshots make regeneration and source verification reproducible without a network connection.
 
