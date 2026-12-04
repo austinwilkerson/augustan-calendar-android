@@ -18,7 +18,7 @@ Widgets can be resized. Tap the widget to open the app; tap **Refresh** for a fr
 
 ## App
 
-The app shows the live decimal clock, conventional local date/time, year progress, month navigation, selected-day reflections and observances. Each regular ten-day week is grouped into two five-column rows on a phone, keeping readable touch targets. Settings provide disciple, numerical or seasonal month names, system/light/dark appearance, independent day-marking and religious-observance toggles, and a daily-quote toggle. Widget date names and markings use those settings; widget colors use a fixed dark palette for legibility.
+The app shows the live decimal clock, conventional local date/time, year progress, month navigation, selected-day reflections and observances. Each regular ten-day week is grouped into two five-column rows on a phone, keeping readable touch targets. Settings provide disciple, numerical or seasonal month names, system/light/dark appearance, Material You dynamic colors on Android 12+, independent day-marking and religious-observance toggles, and a daily-quote toggle. Widgets follow those settings and adapt to your phone's Material You wallpaper palette and light/dark theme on Android 12+.
 
 ## Rules
 

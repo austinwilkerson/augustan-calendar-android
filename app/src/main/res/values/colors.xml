@@ -1,0 +1,10 @@
+<resources>
+    <color name="widget_bg">#F2FFFFFF</color>
+    <color name="widget_border">#CED8CC</color>
+    <color name="widget_title">#2F5238</color>
+    <color name="widget_text">#18221D</color>
+    <color name="widget_muted">#45574C</color>
+    <color name="widget_accent">#2F5238</color>
+    <color name="widget_today_bg">#D5E8D6</color>
+    <color name="widget_today_text">#122618</color>
+</resources>

@@ -119,6 +119,11 @@ private val GREGORIAN_LONG = DateTimeFormatter.ofPattern("EEEE, MMMM d, uuuu")
 private val STANDARD_CLOCK = DateTimeFormatter.ofPattern("h:mm:ss a z")
 
 class MainActivity : ComponentActivity() {
+    override fun onResume() {
+        super.onResume()
+        WidgetRefresh.updateAsync(applicationContext)
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()

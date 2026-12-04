@@ -1,9 +1,63 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
+    <!-- Subtle decimal dial ring -->
     <path
-        android:fillColor="#CDE6CE"
-        android:pathData="M54,28L77,78H67.5L62.2,66H45.8L40.5,78H31Z M48.8,57.5H59.2L54,45Z"/>
+        android:pathData="M26.10,54.00a27.90,27.90 0 1,0 55.80,0a27.90,27.90 0 1,0 -55.80,0z"
+        android:fillColor="#00000000"
+        android:strokeColor="#C4DDBA"
+        android:strokeAlpha="0.24"
+        android:strokeWidth="0.9"/>
+    <!-- 8 minor decimal hour ticks -->
+    <path
+        android:pathData="M69.69,32.40L71.16,30.38 M79.39,45.75L81.77,44.98 M79.39,62.25L81.77,63.02 M69.69,75.60L71.16,77.62 M38.31,75.60L36.84,77.62 M28.61,62.25L26.23,63.02 M28.61,45.75L26.23,44.98 M38.31,32.40L36.84,30.38"
+        android:fillColor="#00000000"
+        android:strokeColor="#C4DDBA"
+        android:strokeAlpha="0.65"
+        android:strokeWidth="1.55"
+        android:strokeLineCap="round"/>
+    <!-- 2 major midnight (0:00) & noon (5:00) ticks -->
+    <path
+        android:pathData="M54.00,28.60L54.00,24.40 M54.00,79.40L54.00,83.60"
+        android:fillColor="#00000000"
+        android:strokeColor="#E8F3E4"
+        android:strokeAlpha="0.95"
+        android:strokeWidth="2.1"
+        android:strokeLineCap="round"/>
+    <!-- Architectural A monogram -->
+    <path android:pathData="M54,34.4L69.6,66.8L63.9,66.8L54,45.8L44.1,66.8L38.4,66.8Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="54"
+                android:startY="34.4"
+                android:endX="54"
+                android:endY="66.8">
+                <item android:color="#FFF7FBF5" android:offset="0.0"/>
+                <item android:color="#FFC8DFC2" android:offset="1.0"/>
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Sage-to-gold horizon crossbar -->
+    <path android:pathData="M47.6,56.6L60.4,56.6L62.0,60.2L46.0,60.2Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="46.0"
+                android:startY="58.4"
+                android:endX="62.0"
+                android:endY="58.4">
+                <item android:color="#FFA8C875" android:offset="0.0"/>
+                <item android:color="#FFE2B17D" android:offset="1.0"/>
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Four Augustan theme pips: Spirit, Soul, Mind, Body -->
+    <path android:fillColor="#A8C875" android:pathData="M43.45,71.20a1.85,1.85 0 1,0 3.70,0a1.85,1.85 0 1,0 -3.70,0z"/>
+    <path android:fillColor="#7BB4E0" android:pathData="M49.25,72.30a1.85,1.85 0 1,0 3.70,0a1.85,1.85 0 1,0 -3.70,0z"/>
+    <path android:fillColor="#C2A0E4" android:pathData="M55.05,72.30a1.85,1.85 0 1,0 3.70,0a1.85,1.85 0 1,0 -3.70,0z"/>
+    <path android:fillColor="#E2B17D" android:pathData="M60.85,71.20a1.85,1.85 0 1,0 3.70,0a1.85,1.85 0 1,0 -3.70,0z"/>
 </vector>

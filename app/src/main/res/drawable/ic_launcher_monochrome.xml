@@ -1,0 +1,31 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Dedicated single-color monochrome vector for Android 13+ Material You themed icons -->
+    <path
+        android:pathData="M26.10,54.00a27.90,27.90 0 1,0 55.80,0a27.90,27.90 0 1,0 -55.80,0z"
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFF"
+        android:strokeAlpha="0.38"
+        android:strokeWidth="1.1"/>
+    <path
+        android:pathData="M69.69,32.40L71.16,30.38 M79.39,45.75L81.77,44.98 M79.39,62.25L81.77,63.02 M69.69,75.60L71.16,77.62 M38.31,75.60L36.84,77.62 M28.61,62.25L26.23,63.02 M28.61,45.75L26.23,44.98 M38.31,32.40L36.84,30.38"
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"/>
+    <path
+        android:pathData="M54.00,28.60L54.00,24.40 M54.00,79.40L54.00,83.60"
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2.3"
+        android:strokeLineCap="round"/>
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,34.4L69.6,66.8L63.9,66.8L54,45.8L44.1,66.8L38.4,66.8Z M47.6,56.6L60.4,56.6L62.0,60.2L46.0,60.2Z"/>
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M43.60,71.20a1.70,1.70 0 1,0 3.40,0a1.70,1.70 0 1,0 -3.40,0z M49.40,72.30a1.70,1.70 0 1,0 3.40,0a1.70,1.70 0 1,0 -3.40,0z M55.20,72.30a1.70,1.70 0 1,0 3.40,0a1.70,1.70 0 1,0 -3.40,0z M61.00,71.20a1.70,1.70 0 1,0 3.40,0a1.70,1.70 0 1,0 -3.40,0z"/>
+</vector>

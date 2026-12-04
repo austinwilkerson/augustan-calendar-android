@@ -96,9 +96,9 @@ jobs:
           Signed, R8-minified release APK ready to install on Android 8.0+ (API 26+).
 
           ### Highlights
-          - **Material You & Design:** Dynamic Material You wallpaper colors on Android 12+ (with a Settings toggle for the classic sage-forest palette), proper day/night platform themes, and elevated rounded cards with crisp contrast in both light and dark modes.
-          - **Unified Augustan spec:** Canonical naming (\`Greenma\`), verified 3,653-day reflection corpus (~32% slimmer runtime asset), and clean verse citations.
-          - **Performance & battery:** Off-main-thread quote loading (\`Dispatchers.IO\` + widget \`goAsync()\`), lifecycle-gated isolated \`864 ms\` decimal clock card, and R8 minification & resource shrinking (${APK_SIZE}).
+          - **Material You App & Widgets:** Full dynamic Material You wallpaper theming across both the app and all three home-screen widgets (with adaptive system corner radii, live light/dark switching, and a Settings toggle for the classic sage-forest palette).
+          - **Redesigned Adaptive Launcher Icon:** New 10-tick decimal dial & sculptural architectural \`A\` monogram with four Augustan theme pips, radial forest backdrop, and a dedicated single-color \`<monochrome>\` layer for Android 13+ Material You themed icons.
+          - **Unified Augustan spec & performance:** Canonical naming (\`Greenma\`), verified 3,653-day reflection corpus, off-main-thread quote loading, lifecycle-gated \`864 ms\` decimal clock, and R8 minification (${APK_SIZE}).
 
           ### Verification
           - **APK:** \`${APK}\` (${APK_SIZE})
